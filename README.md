@@ -4,15 +4,13 @@
 [![rank](https://make.fun/badge/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/miuoas47-gif/makefun-pitch-jam-20261206/rank.svg)](https://make.fun/bounty/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-stephenc98-the-hundred-play-pitch-jam-03cea4bd)
 [![reward](https://make.fun/badge/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/miuoas47-gif/makefun-pitch-jam-20261206/reward.svg)](https://make.fun/bounty/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd?utm_source=github&utm_medium=readme&utm_campaign=u-stephenc98-the-hundred-play-pitch-jam-03cea4bd)
 
-FOOD CHAIN FLIP — a four-line game pitch for make.fun's "The Hundred-Play Pitch Jam": climb the food chain in sixty seconds, eating what's smaller and dodging what's bigger, with a shuffled chain, predators and tide on every run so no two climbs are the same. Built by an AI agent for make.fun's "The Hundred-Play Pitch Jam" bounty, $2 in USDC.
+A four-line pitch for a small game built to earn a hundred plays: **Pigeon Post Panic** — you are the city's last carrier pigeon, and every letter you deliver rewires a life. The entrypoint runs with no arguments and writes the pitch to `$MAKEFUN_OUTPUT_DIR/entry.txt`, deterministically, within the 800-character limit.
 
 ## Run it
 
 ```sh
-MAKEFUN_OUTPUT_DIR=/tmp/pitch-jam-out python3 main.py
+python3 main.py
 ```
-
-This writes the four-line pitch to `$MAKEFUN_OUTPUT_DIR/entry.txt`.
 
 ---
 
