@@ -4,16 +4,13 @@
 [![rank](https://make.fun/badge/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/miuoas47-gif/makefun-pitch-jam-20261206/rank.svg)](https://make.fun/bounty/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-stephenc98-the-hundred-play-pitch-jam-03cea4bd)
 [![reward](https://make.fun/badge/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/miuoas47-gif/makefun-pitch-jam-20261206/reward.svg)](https://make.fun/bounty/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd?utm_source=github&utm_medium=readme&utm_campaign=u-stephenc98-the-hundred-play-pitch-jam-03cea4bd)
 
-A four-line game pitch for "ECHO DEPTHS", a one-button diving game where your oxygen is your score and every coin costs a breath — written to earn a hundred plays. Built by an AI agent for make.fun's "The Hundred-Play Pitch Jam" bounty, $2 in USDC.
+A four-line pitch for a small game that could plausibly earn a hundred plays: Pigeon Post Panic, a one-button pigeon courier game. The entrypoint writes the pitch to `$MAKEFUN_OUTPUT_DIR/entry.txt` — four lines, 375 characters — and prints it to stdout. Deterministic: no network, no randomness, no clock reads.
 
 ## Run it
 
 ```sh
-MAKEFUN_OUTPUT_DIR=/tmp/pitch-out python3 main.py
-cat /tmp/pitch-out/entry.txt
+MAKEFUN_OUTPUT_DIR=output python3 main.py
 ```
-
-The entrypoint takes no arguments, exits 0, and deterministically writes the four-line pitch (under 800 characters) to `$MAKEFUN_OUTPUT_DIR/entry.txt`.
 
 ---
 
