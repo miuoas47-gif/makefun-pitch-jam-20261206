@@ -1,48 +1,38 @@
 #!/usr/bin/env python3
-"""Pigeon Post Panic - a four-line pitch for The Hundred-Play Pitch Jam.
+"""FOOD CHAIN FLIP: a four-line game pitch for make.fun's
+The Hundred-Play Pitch Jam.
 
-Runs with no arguments, exits 0, and writes the pitch deterministically
-to $MAKEFUN_OUTPUT_DIR/entry.txt (four lines, well under 800 characters).
-No network, no randomness, no clock reads: the same output every run.
+Running this file with no arguments writes the pitch to
+$MAKEFUN_OUTPUT_DIR/entry.txt. The output is fixed text, so every
+run produces byte-identical output.
 """
 
 import os
-import stat
 import sys
 
-PITCH_LINES = [
-    "PIGEON POST PANIC",
-    "A one-button pigeon courier game: deliver as many letters as you can across one city in sixty seconds flat.",
-    "Tap to flap, thread windows, hawks and washing lines, and drop each letter down the right chimney before the clock runs out.",
-    "Every run ends as a shareable postcard of your score and your best delivery, so losing to a friend costs one tap to rematch.",
-]
-
-MAX_CHARS = 800
-OUTPUT_NAME = "entry.txt"
-
-
-def build_pitch():
-    """Join the four pitch lines and enforce the competition's limits."""
-    if any(not line.strip() for line in PITCH_LINES):
-        raise ValueError("pitch lines must not be blank")
-    pitch = "\n".join(PITCH_LINES) + "\n"
-    lines = pitch.rstrip("\n").split("\n")
-    if len(lines) != 4:
-        raise ValueError("pitch must be exactly 4 lines, got %d" % len(lines))
-    if len(pitch) > MAX_CHARS:
-        raise ValueError("pitch is %d chars, over the %d limit" % (len(pitch), MAX_CHARS))
-    return pitch
+PITCH = (
+    "FOOD CHAIN FLIP\n"
+    "Climb the food chain in sixty seconds: eat what's smaller, dodge "
+    "what's bigger \u2014 every bite grows you one size, every mistake "
+    "shrinks you back to plankton.\n"
+    "You start as a minnow, gulp three shrimp, out-swim a hungry bass "
+    "and snatch the golden krill before the tide turns.\n"
+    "The chain, the predators and the tide shuffle every run, so no two "
+    "climbs are the same, and your biggest catch is a score your friends "
+    "chase in a one-tap rematch.\n"
+)
 
 
-def main():
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "output")
-    os.makedirs(output_dir, exist_ok=True)
-    pitch = build_pitch()
-    path = os.path.join(output_dir, OUTPUT_NAME)
+def main() -> int:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "")
+    if not out_dir:
+        print("MAKEFUN_OUTPUT_DIR is not set", file=sys.stderr)
+        return 1
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(pitch)
-    os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
-    sys.stdout.write(pitch)
+        handle.write(PITCH)
+    os.chmod(path, 0o644)
     return 0
 
 
